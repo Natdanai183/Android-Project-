@@ -7,7 +7,6 @@ import android.widget.Toast;
 
 import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.cardview.widget.CardView;
 import androidx.core.graphics.Insets;
 import androidx.core.view.ViewCompat;
 import androidx.core.view.WindowInsetsCompat;
@@ -28,14 +27,15 @@ public class MainActivity2 extends AppCompatActivity {
             return insets;
         });
 
-        CardView card3 = findViewById(R.id.cardTopic3);
-        card3.setOnClickListener(v -> {
+        // แก้ไขจาก CardView เป็น Button ตาม XML ที่เป็นโทนสีดำ
+        Button btnTopic3 = findViewById(R.id.cardTopic3);
+        btnTopic3.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity2.this, MainActivity3.class);
             startActivity(intent);
         });
 
-        CardView card4 = findViewById(R.id.cardTopic4);
-        card4.setOnClickListener(v -> {
+        Button btnTopic4 = findViewById(R.id.cardTopic4);
+        btnTopic4.setOnClickListener(v -> {
             Intent intent = new Intent(MainActivity2.this, MainActivity4.class);
             startActivity(intent);
         });
