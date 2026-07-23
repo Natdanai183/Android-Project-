@@ -3,12 +3,8 @@ plugins {
 }
 
 android {
-    namespace = "com.example.termproject"
-    compileSdk {
-        version = release(36) {
-            minorApiLevel = 1
-        }
-    }
+    namespace = "termproject"
+    compileSdk = 36
 
     defaultConfig {
         applicationId = "com.example.termproject"
@@ -22,9 +18,8 @@ android {
 
     buildTypes {
         release {
-            optimization {
-                enable = false
-            }
+            isMinifyEnabled = false
+            proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
         }
     }
     compileOptions {
