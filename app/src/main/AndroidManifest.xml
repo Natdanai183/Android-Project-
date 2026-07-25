@@ -32,16 +32,6 @@
             android:windowSoftInputMode="adjustResize" />
 
         <activity
-            android:name="termproject.MainActivity3"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
-            android:name="termproject.MainActivity4"
-            android:exported="false"
-            android:windowSoftInputMode="adjustResize" />
-
-        <activity
             android:name="termproject.RegisterActivity"
             android:exported="false"
             android:windowSoftInputMode="adjustResize" />
@@ -49,6 +39,8 @@
         <activity
             android:name="termproject.MovieDetailActivity"
             android:exported="false" />
+
+        <service android:name=".BackgroundMusicService" />
 
     </application>
 
