@@ -1,15 +1,19 @@
 package termproject;
 
 import android.app.Service;
+import android.content.Context;
 import android.content.Intent;
+import android.media.AudioManager;
 import android.media.MediaPlayer;
 import android.os.Binder;
 import android.os.IBinder;
+import android.util.Log;
 
 public class BackgroundMusicService extends Service {
+    private static final String TAG = "MusicService";
     private MediaPlayer mediaPlayer;
+    private AudioManager audioManager;
     private final IBinder binder = new MusicBinder();
-    private float volume = 0.5f;
     private boolean isMuted = false;
 
     public class MusicBinder extends Binder {
@@ -21,16 +25,24 @@ public class BackgroundMusicService extends Service {
     @Override
     public void onCreate() {
         super.onCreate();
-        // พยายามดึงเพลงจาก res/raw/bg_music.mp3
+        audioManager = (AudioManager) getSystemService(Context.AUDIO_SERVICE);
+        initializeMediaPlayer();
+    }
+
+    private void initializeMediaPlayer() {
+        if (mediaPlayer != null) {
+            mediaPlayer.release();
+        }
+
         try {
-            int resId = getResources().getIdentifier("bg_music", "raw", getPackageName());
-            if (resId != 0) {
-                mediaPlayer = MediaPlayer.create(this, resId);
+            mediaPlayer = MediaPlayer.create(this, R.raw.bg_music);
+            if (mediaPlayer != null) {
                 mediaPlayer.setLooping(true);
-                mediaPlayer.setVolume(volume, volume);
+                // ตั้งความดังของตัวเล่นไว้ที่สูงสุด เพื่อให้ขึ้นอยู่กับระดับเสียงเครื่อง
+                mediaPlayer.setVolume(1.0f, 1.0f);
             }
         } catch (Exception e) {
-            e.printStackTrace();
+            Log.e(TAG, "Error: " + e.getMessage());
         }
     }
 
@@ -47,31 +59,34 @@ public class BackgroundMusicService extends Service {
         return binder;
     }
 
+    // เพิ่มระดับเสียงของเครื่อง
     public void volumeUp() {
-        if (volume < 1.0f) {
-            volume += 0.1f;
-            updateVolume();
-        }
+        audioManager.adjustStreamVolume(
+                AudioManager.STREAM_MUSIC,
+                AudioManager.ADJUST_RAISE,
+                AudioManager.FLAG_SHOW_UI // แสดงแถบเสียงของเครื่องด้วย
+        );
     }
 
+    // ลดระดับเสียงของเครื่อง
     public void volumeDown() {
-        if (volume > 0.0f) {
-            volume -= 0.1f;
-            updateVolume();
-        }
+        audioManager.adjustStreamVolume(
+                AudioManager.STREAM_MUSIC,
+                AudioManager.ADJUST_LOWER,
+                AudioManager.FLAG_SHOW_UI
+        );
     }
 
     public boolean toggleMute() {
         isMuted = !isMuted;
-        updateVolume();
-        return isMuted;
-    }
-
-    private void updateVolume() {
         if (mediaPlayer != null) {
-            float v = isMuted ? 0.0f : volume;
-            mediaPlayer.setVolume(v, v);
+            if (isMuted) {
+                mediaPlayer.setVolume(0, 0);
+            } else {
+                mediaPlayer.setVolume(1.0f, 1.0f);
+            }
         }
+        return isMuted;
     }
 
     @Override

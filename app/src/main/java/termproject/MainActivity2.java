@@ -7,6 +7,7 @@ import android.content.ServiceConnection;
 import android.content.SharedPreferences;
 import android.os.Bundle;
 import android.os.IBinder;
+import android.widget.Button;
 import android.widget.ImageButton;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -68,8 +69,8 @@ public class MainActivity2 extends AppCompatActivity {
 
         // --- Music Controls ---
         ImageButton btnMute = findViewById(R.id.btnMute);
-        ImageButton btnVolUp = findViewById(R.id.btnVolUp);
-        ImageButton btnVolDown = findViewById(R.id.btnVolDown);
+        Button btnVolUp = findViewById(R.id.btnVolUp);
+        Button btnVolDown = findViewById(R.id.btnVolDown);
 
         btnMute.setOnClickListener(v -> {
             if (isBound) {
