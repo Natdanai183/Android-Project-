@@ -54,17 +54,43 @@
                 app:layout_constraintStart_toStartOf="parent"
                 app:layout_constraintTop_toBottomOf="@id/tvCreateAccount" />
 
+            <!-- Nickname Input Group -->
+            <TextView
+                android:id="@+id/tvLabelRegNickname"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="32dp"
+                android:text="Nickname"
+                android:textColor="#A4C639"
+                android:textSize="14sp"
+                app:layout_constraintStart_toStartOf="parent"
+                app:layout_constraintTop_toBottomOf="@id/tvRegisterSubTitle" />
+
+            <EditText
+                android:id="@+id/editTextRegNickname"
+                android:layout_width="match_parent"
+                android:layout_height="56dp"
+                android:layout_marginTop="8dp"
+                android:background="@drawable/edittext_login_bg"
+                android:hint="Enter your nickname"
+                android:inputType="textPersonName"
+                android:paddingStart="16dp"
+                android:paddingEnd="16dp"
+                android:textColor="#FFFFFF"
+                android:textColorHint="#555555"
+                app:layout_constraintTop_toBottomOf="@id/tvLabelRegNickname" />
+
             <!-- Email Input Group -->
             <TextView
                 android:id="@+id/tvLabelRegEmail"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:layout_marginTop="32dp"
+                android:layout_marginTop="16dp"
                 android:text="Email"
                 android:textColor="#A4C639"
                 android:textSize="14sp"
                 app:layout_constraintStart_toStartOf="parent"
-                app:layout_constraintTop_toBottomOf="@id/tvRegisterSubTitle" />
+                app:layout_constraintTop_toBottomOf="@id/editTextRegNickname" />
 
             <EditText
                 android:id="@+id/editTextRegEmail"

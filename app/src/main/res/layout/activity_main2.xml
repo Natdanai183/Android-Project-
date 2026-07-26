@@ -120,7 +120,7 @@
                 android:src="@drawable/banner_nextmovie"
                 android:contentDescription="NextMovie Banner" />
 
-            <!-- Section 2: Fixed Grid (3 Lines) -->
+            <!-- Section 2: Fixed Grid -->
             <TextView
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
@@ -142,6 +142,7 @@
 
             <!-- Account Info -->
             <androidx.cardview.widget.CardView
+                android:id="@+id/cardAccountInfo"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_margin="16dp"
@@ -151,12 +152,49 @@
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
-                    android:orientation="vertical"
-                    android:padding="16dp">
-                    <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="บัญชีผู้ใช้" android:textColor="#FF9800" android:textStyle="bold" android:layout_marginBottom="8dp"/>
-                    <TextView android:id="@+id/tvUserEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Email: " android:textColor="#FFFFFF" />
-                    <TextView android:id="@+id/tvUserCountry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Country: " android:textColor="#FFFFFF" />
-                    <TextView android:id="@+id/tvUserGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="4dp" android:text="Gender: " android:textColor="#FFFFFF" />
+                    android:orientation="horizontal"
+                    android:padding="16dp"
+                    android:gravity="center_vertical">
+
+                    <!-- Circular Profile Picture -->
+                    <androidx.cardview.widget.CardView
+                        android:id="@+id/cardProfileImage"
+                        android:layout_width="70dp"
+                        android:layout_height="70dp"
+                        app:cardCornerRadius="35dp"
+                        app:cardElevation="2dp"
+                        android:clickable="true"
+                        android:focusable="true"
+                        android:foreground="?attr/selectableItemBackground">
+
+                        <ImageView
+                            android:id="@+id/ivUserProfile"
+                            android:layout_width="match_parent"
+                            android:layout_height="match_parent"
+                            android:scaleType="centerCrop"
+                            android:src="@drawable/movie_spiderman_brandnewday"
+                            android:contentDescription="Profile Picture" />
+                    </androidx.cardview.widget.CardView>
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:layout_marginStart="16dp">
+                        <TextView
+                            android:id="@+id/tvUserNickname"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="Nickname"
+                            android:textColor="#FF9800"
+                            android:textStyle="bold"
+                            android:textSize="16sp"
+                            android:layout_marginBottom="4dp"/>
+                        <TextView android:id="@+id/tvUserEmail" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="Email: " android:textColor="#FFFFFF" android:textSize="12sp" />
+                        <TextView android:id="@+id/tvUserCountry" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Country: " android:textColor="#FFFFFF" android:textSize="12sp" />
+                        <TextView android:id="@+id/tvUserGender" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_marginTop="2dp" android:text="Gender: " android:textColor="#FFFFFF" android:textSize="12sp" />
+                    </LinearLayout>
+
                 </LinearLayout>
             </androidx.cardview.widget.CardView>
 

@@ -11,11 +11,9 @@ import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
 
-import termproject.R;
-
 public class RegisterActivity extends AppCompatActivity {
 
-    private EditText editTextRegEmail, editTextRegPassword, editTextRegCountry;
+    private EditText editTextRegEmail, editTextRegPassword, editTextRegCountry, editTextRegNickname;
     private RadioGroup radioGroupGender;
     private Button buttonRegisterConfirm;
     private TextView textViewBackToLogin;
@@ -25,6 +23,7 @@ public class RegisterActivity extends AppCompatActivity {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_register);
 
+        editTextRegNickname = findViewById(R.id.editTextRegNickname);
         editTextRegEmail = findViewById(R.id.editTextRegEmail);
         editTextRegPassword = findViewById(R.id.editTextRegPassword);
         editTextRegCountry = findViewById(R.id.editTextRegCountry);
@@ -33,6 +32,7 @@ public class RegisterActivity extends AppCompatActivity {
         textViewBackToLogin = findViewById(R.id.textViewBackToLogin);
 
         buttonRegisterConfirm.setOnClickListener(v -> {
+            String nickname = editTextRegNickname.getText().toString();
             String email = editTextRegEmail.getText().toString();
             String password = editTextRegPassword.getText().toString();
             String country = editTextRegCountry.getText().toString();
@@ -44,11 +44,12 @@ public class RegisterActivity extends AppCompatActivity {
                 gender = selectedGender.getText().toString();
             }
 
-            if (email.isEmpty() || password.isEmpty() || country.isEmpty() || gender.isEmpty()) {
+            if (nickname.isEmpty() || email.isEmpty() || password.isEmpty() || country.isEmpty() || gender.isEmpty()) {
                 Toast.makeText(this, "กรุณากรอกข้อมูลให้ครบและเลือกเพศ", Toast.LENGTH_SHORT).show();
             } else {
                 SharedPreferences preferences = getSharedPreferences("UserPrefs", MODE_PRIVATE);
                 SharedPreferences.Editor editor = preferences.edit();
+                editor.putString("nickname", nickname);
                 editor.putString("email", email);
                 editor.putString("password", password);
                 editor.putString("country", country);

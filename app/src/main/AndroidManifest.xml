@@ -40,6 +40,10 @@
             android:name="termproject.MovieDetailActivity"
             android:exported="false" />
 
+        <activity
+            android:name="termproject.ProfileActivity"
+            android:exported="false" />
+
         <service android:name=".BackgroundMusicService" />
 
     </application>
